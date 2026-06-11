@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F6F2E9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>8 周减脂计划</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { 
+  height: 100%; 
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  background: #F6F2E9;
+  color: #1C1C19;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+.serif { font-family: "Songti SC", "Source Han Serif SC", "STSong", Georgia, "Times New Roman", serif; }
+
+:root {
+  --paper: #F6F2E9;
+  --card: #FFFFFF;
+  --ink: #1C1C19;
+  --ink-soft: #6B6862;
+  --ink-fade: #9C9890;
+  --line: #E8E2D4;
+  --line-soft: #EFEBE0;
+  --phase-a: #4A6B5C;
+  --phase-a-bg: #E5EBE7;
+  --phase-b: #BC6437;
+  --phase-b-bg: #F2DDD0;
+  --cheat: #C9A961;
+  --cheat-bg: #F4EBD3;
+  --shadow: 0 1px 3px rgba(28,28,25,0.04), 0 1px 1px rgba(28,28,25,0.03);
+}
+
+/* ===== App Shell ===== */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  position: relative;
+}
+
+/* ===== Header ===== */
+.header {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 10;
+  padding: env(safe-area-inset-top) 20px 0;
+  border-bottom: 0.5px solid var(--line);
+}
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0 6px;
+}
+.brand {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.settings-btn {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: var(--ink-soft);
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.settings-btn:active { background: var(--line-soft); }
+
+.day-spine {
+  padding: 8px 0 16px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.day-number {
+  font-family: "Songti SC", "Source Han Serif SC", Georgia, serif;
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.day-meta {
+  text-align: right;
+}
+.day-total {
+  font-size: 12px;
+  color: var(--ink-fade);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.day-progress {
+  width: 60px;
+  height: 3px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-left: auto;
+}
+.day-progress-fill {
+  height: 100%;
+  background: var(--phase-a);
+  transition: width 0.4s ease, background 0.4s ease;
+}
+.phase-b .day-progress-fill { background: var(--phase-b); }
+
+.day-info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  font-size: 14px;
+}
+.day-weekday {
+  color: var(--ink);
+  font-weight: 500;
+}
+.day-divider {
+  width: 3px;
+  height: 3px;
+  background: var(--ink-fade);
+  border-radius: 50%;
+}
+.day-theme {
+  color: var(--ink-soft);
+}
+.phase-pill {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--phase-a-bg);
+  color: var(--phase-a);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.phase-b .phase-pill {
+  background: var(--phase-b-bg);
+  color: var(--phase-b);
+}
+
+/* ===== Day Navigation ===== */
+.day-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--paper);
+  border-bottom: 0.5px solid var(--line);
+}
+.day-nav-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--ink-soft);
+  padding: 8px 14px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: inherit;
+}
+.day-nav-btn:active { background: var(--line-soft); }
+.day-nav-btn:disabled { color: var(--ink-fade); }
+.day-nav-today {
+  font-size: 13px;
+  color: var(--ink);
+  padding: 6px 14px;
+  border: 0.5px solid var(--line);
+  border-radius: 99px;
+  background: var(--card);
+  cursor: pointer;
+}
+
+/* ===== Content ===== */
+.content {
+  padding: 20px;
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-size: 11px;
+  color: var(--ink-fade);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+/* ===== Meal Card ===== */
+.meal-card {
+  background: var(--card);
+  border-radius: 14px;
+  border: 0.5px solid var(--line);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: transform 0.15s;
+}
+.meal-card:active { transform: scale(0.99); }
+.meal-header {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.meal-time-block {
+  flex-shrink: 0;
+  width: 52px;
+  text-align: left;
+}
+.meal-time {
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 18px;
+  color: var(--ink);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.meal-slot {
+  font-size: 10px;
+  color: var(--ink-fade);
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+.meal-body {
+  flex: 1;
+  min-width: 0;
+}
+.meal-name {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.5;
+  margin-bottom: 3px;
+}
+.meal-where {
+  font-size: 11px;
+  color: var(--ink-fade);
+  letter-spacing: 0.05em;
+}
+.meal-where.bento { color: var(--phase-a); }
+.phase-b .meal-where.bento { color: var(--phase-b); }
+.meal-chevron {
+  flex-shrink: 0;
+  color: var(--ink-fade);
+  font-size: 14px;
+  transition: transform 0.2s;
+}
+.meal-card.open .meal-chevron { transform: rotate(180deg); }
+
+.meal-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.meal-card.open .meal-detail { max-height: 2000px; }
+.meal-detail-inner {
+  padding: 0 16px 16px;
+  border-top: 0.5px dashed var(--line);
+  margin-top: 4px;
+  padding-top: 14px;
+}
+.ingredient-list { margin-bottom: 14px; }
+.ingredient {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 4px 0;
+  color: var(--ink);
+}
+.ingredient-amount {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.recipe-section {
+  background: #FAF7F0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+.recipe-label {
+  font-size: 10px;
+  color: var(--ink-fade);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.recipe-step {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.recipe-step:last-child { margin-bottom: 0; }
+.step-num {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--phase-a);
+  color: white;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  margin-top: 2px;
+}
+.phase-b .step-num { background: var(--phase-b); }
+.recipe-tip {
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  padding-top: 10px;
+  margin-top: 8px;
+  border-top: 0.5px dashed var(--line);
+}
+.recipe-tip strong { color: var(--ink); font-weight: 500; }
+.recipe-time {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--ink-soft);
+  padding: 2px 8px;
+  background: var(--paper);
+  border-radius: 4px;
+  margin-left: 8px;
+}
+
+/* ===== Summary Card ===== */
+.summary-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 18px;
+  border: 0.5px solid var(--line);
+  margin-bottom: 18px;
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.summary-item {
+  text-align: center;
+  padding: 4px 0;
+  border-right: 0.5px solid var(--line);
+}
+.summary-item:last-child { border-right: none; }
+.summary-val {
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 24px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.summary-label {
+  font-size: 10px;
+  color: var(--ink-fade);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.summary-note {
+  font-size: 12px;
+  color: var(--ink-soft);
+  padding: 12px 0 0;
+  margin-top: 12px;
+  border-top: 0.5px solid var(--line-soft);
+  line-height: 1.6;
+}
+
+/* ===== Cheat Day Banner ===== */
+.cheat-banner {
+  background: var(--cheat-bg);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border: 0.5px solid #E4D5A8;
+}
+.cheat-banner-title {
+  font-size: 13px;
+  color: #8A6F2E;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cheat-banner-text {
+  font-size: 13px;
+  color: #735923;
+  line-height: 1.65;
+}
+
+/* ===== Shopping Tab ===== */
+.shopping-intro {
+  font-size: 13px;
+  color: var(--ink-soft);
+  padding: 0 0 16px;
+  line-height: 1.65;
+}
+.shop-category {
+  margin-bottom: 18px;
+}
+.shop-cat-title {
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+.shop-cat-count {
+  color: var(--ink-fade);
+}
+.shop-item {
+  background: var(--card);
+  border-radius: 10px;
+  border: 0.5px solid var(--line);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.shop-item:active { background: var(--paper); }
+.shop-item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.shop-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.shop-item.checked .shop-check {
+  background: var(--phase-a);
+  border-color: var(--phase-a);
+  position: relative;
+}
+.phase-b .shop-item.checked .shop-check {
+  background: var(--phase-b);
+  border-color: var(--phase-b);
+}
+.shop-item.checked .shop-check::after {
+  content: "✓";
+  color: white;
+  font-size: 12px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.shop-item.checked .shop-name { 
+  text-decoration: line-through; 
+  color: var(--ink-fade); 
+}
+.shop-name {
+  flex: 1;
+  font-size: 14px;
+  color: var(--ink);
+}
+.shop-amount {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.shop-subs {
+  font-size: 11px;
+  color: var(--ink-fade);
+  padding: 8px 0 0 32px;
+  line-height: 1.6;
+}
+.shop-subs-label {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* ===== Recipes Tab ===== */
+.recipe-grid {
+  display: grid;
+  gap: 10px;
+}
+.recipe-card {
+  background: var(--card);
+  border: 0.5px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+.recipe-card:active { background: var(--paper); }
+.recipe-card-title {
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.recipe-card-meta {
+  font-size: 11px;
+  color: var(--ink-fade);
+  letter-spacing: 0.04em;
+}
+
+.recipe-cat-title {
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 17px;
+  color: var(--ink);
+  margin: 20px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 0.5px solid var(--line);
+}
+.recipe-cat-title:first-child { margin-top: 0; }
+
+/* ===== Progress Tab ===== */
+.progress-hero {
+  background: var(--card);
+  border: 0.5px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.progress-hero-num {
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.progress-hero-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+}
+.progress-bar-wrap {
+  margin-top: 16px;
+  background: var(--line);
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--phase-a);
+  transition: width 0.4s ease, background 0.4s ease;
+}
+.phase-b .progress-bar-fill { background: var(--phase-b); }
+
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 16px;
+}
+.day-dot {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--ink-fade);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: "Songti SC", Georgia, serif;
+}
+.day-dot.done {
+  background: var(--phase-a);
+  color: white;
+}
+.day-dot.done.phase-b-day {
+  background: var(--phase-b);
+}
+.day-dot.current {
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+.day-dot.future { opacity: 0.4; }
+
+/* ===== Tab Bar ===== */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: rgba(246,242,233,0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 0.5px solid var(--line);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  color: var(--ink-fade);
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s;
+}
+.tab-btn.active { color: var(--ink); }
+.tab-btn-icon {
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 18px;
+  line-height: 1;
+}
+.tab-btn-label {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+/* ===== Modal ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(28,28,25,0.4);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 100%);
+  width: 100%;
+  max-width: 480px;
+  background: var(--paper);
+  border-radius: 20px 20px 0 0;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  z-index: 201;
+  transition: transform 0.3s ease;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.modal.open { transform: translate(-50%, 0); }
+.modal-handle {
+  width: 36px;
+  height: 4px;
+  background: var(--ink-fade);
+  border-radius: 2px;
+  margin: 0 auto 18px;
+  opacity: 0.5;
+}
+.modal-title {
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 22px;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.modal-row {
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--line);
+}
+.modal-row:last-child { border-bottom: none; }
+.modal-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.modal-input {
+  width: 100%;
+  font-size: 16px;
+  padding: 10px 14px;
+  border: 0.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+}
+.modal-input:focus {
+  outline: none;
+  border-color: var(--phase-a);
+}
+.modal-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--ink);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  margin-top: 16px;
+  cursor: pointer;
+}
+.modal-btn:active { opacity: 0.8; }
+
+/* ===== Empty States ===== */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-fade);
+}
+.empty-icon {
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 48px;
+  opacity: 0.4;
+  margin-bottom: 12px;
+}
+.empty-text {
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  
+  <header class="header">
+    <div class="header-row">
+      <div class="brand">8 周减脂</div>
+      <button class="settings-btn" onclick="openSettings()">设置</button>
+    </div>
+    <div class="day-spine">
+      <div class="day-number serif" id="dayNumber">01</div>
+      <div class="day-meta">
+        <div class="day-total" id="dayTotal">共 56 天 · 1.8%</div>
+        <div class="day-progress"><div class="day-progress-fill" id="progressFill" style="width: 1.8%"></div></div>
+      </div>
+    </div>
+    <div class="day-info-row">
+      <span class="day-weekday" id="dayWeekday">周一</span>
+      <span class="day-divider"></span>
+      <span class="day-theme" id="dayTheme">牛肉日</span>
+      <span class="phase-pill" id="phasePill">阶段 A · 保肌期</span>
+    </div>
+  </header>
+
+  <nav class="day-nav">
+    <button class="day-nav-btn" onclick="changeDay(-1)">←</button>
+    <button class="day-nav-today" onclick="goToCurrentDay()">今天</button>
+    <button class="day-nav-btn" onclick="changeDay(1)">→</button>
+  </nav>
+
+  <main class="content">
+
+    <!-- TODAY TAB -->
+    <section id="tab-today" class="tab-content active">
+      <div id="cheatBanner" style="display:none;"></div>
+      <div class="summary-card">
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div class="summary-val" id="sumKcal">2100</div>
+            <div class="summary-label">千卡</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-val" id="sumProtein">185</div>
+            <div class="summary-label">蛋白(g)</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-val">3L</div>
+            <div class="summary-label">水</div>
+          </div>
+        </div>
+        <div class="summary-note" id="summaryNote"></div>
+      </div>
+      <div class="section-title">今日饮食</div>
+      <div id="mealList"></div>
+    </section>
+
+    <!-- SHOPPING TAB -->
+    <section id="tab-shopping" class="tab-content">
+      <div class="shopping-intro" id="shoppingIntro"></div>
+      <div id="shoppingList"></div>
+    </section>
+
+    <!-- RECIPES TAB -->
+    <section id="tab-recipes" class="tab-content">
+      <div id="recipeList"></div>
+    </section>
+
+    <!-- PROGRESS TAB -->
+    <section id="tab-progress" class="tab-content">
+      <div class="progress-hero">
+        <div class="progress-hero-num" id="progNum">01</div>
+        <div class="progress-hero-sub" id="progSub">/ 共 56 天</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progFill" style="width: 1.8%"></div>
+        </div>
+      </div>
+      <div class="section-title">阶段 A · 保肌期（1–28 天）</div>
+      <div class="day-grid" id="phaseAGrid"></div>
+      <div class="section-title" style="margin-top: 24px;">阶段 B · 速度期（29–56 天）</div>
+      <div class="day-grid" id="phaseBGrid"></div>
+      <div class="section-title" style="margin-top: 24px;">本周记录</div>
+      <div class="summary-card">
+        <div class="modal-row">
+          <div class="modal-label">本周体重 (kg)</div>
+          <input type="number" class="modal-input" id="weekWeight" step="0.1" placeholder="例如 90.5">
+        </div>
+        <div class="modal-row">
+          <div class="modal-label">本周备注</div>
+          <input type="text" class="modal-input" id="weekNote" placeholder="训练表现、感受...">
+        </div>
+        <button class="modal-btn" onclick="saveWeekRecord()">保存本周记录</button>
+        <div id="recordList" style="margin-top: 16px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab-btn active" data-tab="today" onclick="switchTab('today', this)">
+      <span class="tab-btn-icon">日</span>
+      <span class="tab-btn-label">今日</span>
+    </button>
+    <button class="tab-btn" data-tab="shopping" onclick="switchTab('shopping', this)">
+      <span class="tab-btn-icon">购</span>
+      <span class="tab-btn-label">采购</span>
+    </button>
+    <button class="tab-btn" data-tab="recipes" onclick="switchTab('recipes', this)">
+      <span class="tab-btn-icon">谱</span>
+      <span class="tab-btn-label">食谱</span>
+    </button>
+    <button class="tab-btn" data-tab="progress" onclick="switchTab('progress', this)">
+      <span class="tab-btn-icon">进</span>
+      <span class="tab-btn-label">进度</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-backdrop" id="settingsBackdrop" onclick="closeSettings()"></div>
+<div class="modal" id="settingsModal">
+  <div class="modal-handle"></div>
+  <div class="modal-title serif">设置</div>
+  <div class="modal-row">
+    <div class="modal-label">今天是第几天 (1-56)</div>
+    <input type="number" class="modal-input" id="dayInput" min="1" max="56">
+  </div>
+  <div class="modal-row">
+    <div class="modal-label">或者：选择开始日期，自动计算</div>
+    <input type="date" class="modal-input" id="dateInput">
+  </div>
+  <button class="modal-btn" onclick="saveSettings()">保存</button>
+</div>
+
+<script>
+// ============ DATA: 7-Day Plan ============
+const WEEK_PLAN = [
+  // Index 0 = Monday
+  {
+    weekday: "周一",
+    theme: "牛肉日",
+    kcal: { A: 2100, B: 1850 },
+    protein: { A: 185, B: 160 },
+    meals: [
+      { time:"7:00", slot:"早餐", where:"在家", recipeId:"r_breakfast_oats", items:[
+        {n:"燕麦", a:"40g"}, {n:"全脂牛奶", a:"250ml"}, {n:"蓝莓", a:"50g"}, {n:"水煮蛋", a:"2 个"}
+      ]},
+      { time:"10:30", slot:"训前", where:"便当", recipeId:"r_snack_sweetpotato_egg", items:[
+        {n:"紫薯（蒸熟）", a:"100g"}, {n:"水煮蛋", a:"1 个"}
+      ]},
+      { time:"13:00", slot:"训后", where:"便当", recipeId:"r_postworkout", items:[
+        {n:"ON 蛋白粉", a:"1 勺"}, {n:"玉米面馒头", a:"1 个"}, {n:"香蕉", a:"1 根"}
+      ]},
+      { time:"15:30", slot:"主餐", where:"便当", recipeId:"r_beef_broccoli", items:[
+        {n:"牛肉", a:"200g"}, {n:"西兰花", a:"200g"}, {n:"香菇/口蘑", a:"100g"}, {n:"黑麦馒头", a:"1 个", phaseB:"2/3 个"}
+      ]},
+      { time:"17:30", slot:"加餐", where:"便当", recipeId:"r_snack_yogurt", items:[
+        {n:"希腊酸奶", a:"100g", phaseB:"取消"}, {n:"蓝莓", a:"50g"}
+      ]},
+      { time:"19:30", slot:"晚餐", where:"在家", recipeId:"r_dinner_chicken_spinach", items:[
+        {n:"鸡胸肉", a:"120g", phaseB:"100g"}, {n:"菠菜（凉拌）", a:"200g"}
+      ]}
+    ]
+  },
+  {
+    weekday: "周二",
+    theme: "鸡腿日",
+    kcal: { A: 2100, B: 1850 },
+    protein: { A: 180, B: 155 },
+    meals: [
+      { time:"7:00", slot:"早餐", where:"在家", recipeId:"r_breakfast_tomato_egg", items:[
+        {n:"鸡蛋", a:"3 个"}, {n:"番茄", a:"100g"}, {n:"全麦面包", a:"2 片", phaseB:"1 片"}, {n:"黑咖啡", a:"1 杯"}
+      ]},
+      { time:"10:30", slot:"训前", where:"便当", recipeId:"r_snack_sweetpotato_milk", items:[
+        {n:"紫薯（蒸熟）", a:"100g"}, {n:"全脂牛奶", a:"200ml"}
+      ]},
+      { time:"13:00", slot:"训后", where:"便当", recipeId:"r_postworkout", items:[
+        {n:"ON 蛋白粉", a:"1 勺"}, {n:"荞面馒头", a:"1 个"}
+      ]},
+      { time:"15:30", slot:"主餐", where:"便当", recipeId:"r_chickenleg_eggplant", items:[
+        {n:"鸡腿肉（去皮）", a:"200g"}, {n:"茄子", a:"150g"}, {n:"彩椒", a:"1 个"}, {n:"香菇", a:"3 朵"}, {n:"玉米面馒头", a:"1 个", phaseB:"2/3 个"}
+      ]},
+      { time:"17:30", slot:"加餐", where:"便当", recipeId:"r_snack_apple_almond", items:[
+        {n:"苹果", a:"1 个"}, {n:"杏仁", a:"15g", phaseB:"取消"}
+      ]},
+      { time:"19:30", slot:"晚餐", where:"在家", recipeId:"r_dinner_seabass", items:[
+        {n:"鲈鱼", a:"150g", phaseB:"120g"}, {n:"西兰花（蒸）", a:"200g"}
+      ]}
+    ]
+  },
+  {
+    weekday: "周三",
+    theme: "鸭胸日",
+    kcal: { A: 2050, B: 1800 },
+    protein: { A: 175, B: 150 },
+    meals: [
+      { time:"7:00", slot:"早餐", where:"在家", recipeId:"r_breakfast_oats", items:[
+        {n:"燕麦", a:"40g", phaseB:"30g"}, {n:"全脂牛奶", a:"250ml"}, {n:"蓝莓", a:"50g"}, {n:"水煮蛋", a:"2 个"}
+      ]},
+      { time:"10:30", slot:"训前", where:"便当", recipeId:"r_snack_mantou_chicken", items:[
+        {n:"杂粮馒头", a:"半个"}, {n:"鸡胸薄片（前晚备）", a:"60g"}
+      ]},
+      { time:"13:00", slot:"训后", where:"便当", recipeId:"r_postworkout", items:[
+        {n:"ON 蛋白粉", a:"1 勺"}, {n:"玉米面馒头", a:"1 个"}
+      ]},
+      { time:"15:30", slot:"主餐", where:"便当", recipeId:"r_duck_carrot", items:[
+        {n:"鸭胸（去皮）", a:"200g"}, {n:"胡萝卜", a:"100g"}, {n:"西兰花", a:"150g"}, {n:"紫薯馒头", a:"1 个", phaseB:"2/3 个"}
+      ]},
+      { time:"17:30", slot:"加餐", where:"便当", recipeId:"r_snack_yogurt_berry", items:[
+        {n:"希腊酸奶", a:"100g", phaseB:"取消"}, {n:"草莓/圣女果", a:"一把"}
+      ]},
+      { time:"19:30", slot:"晚餐", where:"在家", recipeId:"r_dinner_shrimp_lettuce", items:[
+        {n:"虾仁", a:"150g", phaseB:"120g"}, {n:"生菜（凉拌）", a:"200g"}
+      ]}
+    ]
+  },
+  {
+    weekday: "周四",
+    theme: "猪里脊日",
+    kcal: { A: 2100, B: 1850 },
+    protein: { A: 185, B: 160 },
+    meals: [
+      { time:"7:00", slot:"早餐", where:"在家", recipeId:"r_breakfast_egg_bread", items:[
+        {n:"鸡蛋", a:"3 个"}, {n:"全麦面包", a:"2 片", phaseB:"1 片"}, {n:"全脂牛奶", a:"250ml"}
+      ]},
+      { time:"10:30", slot:"训前", where:"便当", recipeId:"r_snack_banana_almond", items:[
+        {n:"香蕉", a:"1 根"}, {n:"杏仁", a:"10 颗"}
+      ]},
+      { time:"13:00", slot:"训后", where:"便当", recipeId:"r_postworkout", items:[
+        {n:"ON 蛋白粉", a:"1 勺"}, {n:"荞面馒头", a:"1 个"}
+      ]},
+      { time:"15:30", slot:"主餐", where:"便当", recipeId:"r_pork_zucchini", items:[
+        {n:"猪里脊", a:"200g"}, {n:"西葫芦", a:"1 根"}, {n:"彩椒", a:"1 个"}, {n:"红薯馒头", a:"1 个", phaseB:"2/3 个"}
+      ]},
+      { time:"17:30", slot:"加餐", where:"便当", recipeId:"r_snack_tomato_egg", items:[
+        {n:"圣女果", a:"一把"}, {n:"水煮蛋", a:"1 个"}
+      ]},
+      { time:"19:30", slot:"晚餐", where:"在家", recipeId:"r_dinner_beef_pumpkin", items:[
+        {n:"牛肉", a:"100g"}, {n:"南瓜（蒸）", a:"150g", phaseB:"取消"}, {n:"黄瓜（拍）", a:"1 根"}
+      ]}
+    ]
+  },
+  {
+    weekday: "周五",
+    theme: "鸡胸日",
+    kcal: { A: 2100, B: 1850 },
+    protein: { A: 195, B: 165 },
+    meals: [
+      { time:"7:00", slot:"早餐", where:"在家", recipeId:"r_breakfast_oats", items:[
+        {n:"燕麦", a:"40g", phaseB:"30g"}, {n:"全脂牛奶", a:"250ml"}, {n:"蓝莓", a:"50g"}, {n:"水煮蛋", a:"2 个"}
+      ]},
+      { time:"10:30", slot:"训前", where:"便当", recipeId:"r_snack_sweetpotato_protein", items:[
+        {n:"紫薯（蒸熟）", a:"100g"}, {n:"ON 蛋白粉", a:"半勺（冲水保温杯）"}
+      ]},
+      { time:"13:00", slot:"训后", where:"便当", recipeId:"r_postworkout", items:[
+        {n:"ON 蛋白粉", a:"1 勺"}, {n:"玉米面馒头", a:"1 个"}, {n:"香蕉", a:"半根"}
+      ]},
+      { time:"15:30", slot:"主餐", where:"便当", recipeId:"r_chicken_broccoli", items:[
+        {n:"鸡胸肉", a:"200g"}, {n:"西兰花", a:"200g"}, {n:"胡萝卜", a:"80g"}, {n:"荞麦馒头", a:"1 个", phaseB:"2/3 个"}
+      ]},
+      { time:"17:30", slot:"加餐", where:"便当", recipeId:"r_snack_apple_almond", items:[
+        {n:"苹果", a:"1 个"}, {n:"杏仁", a:"15g", phaseB:"取消"}
+      ]},
+      { time:"19:30", slot:"晚餐", where:"在家", recipeId:"r_dinner_beef_chive", items:[
+        {n:"牛肉", a:"100g"}, {n:"韭菜", a:"100g"}, {n:"鸡蛋", a:"2 个"}
+      ]}
+    ]
+  },
+  {
+    weekday: "周六",
+    theme: "牛肉日（换部位）",
+    kcal: { A: 2100, B: 1850 },
+    protein: { A: 185, B: 160 },
+    cheatDay: true,
+    meals: [
+      { time:"7:00", slot:"早餐", where:"在家", recipeId:"r_breakfast_tomato_egg", items:[
+        {n:"鸡蛋", a:"3 个"}, {n:"番茄", a:"100g"}, {n:"全麦面包", a:"2 片", phaseB:"1 片"}, {n:"黑咖啡", a:"1 杯"}
+      ]},
+      { time:"10:30", slot:"训前", where:"便当", recipeId:"r_snack_sweetpotato_milk", items:[
+        {n:"紫薯（蒸熟）", a:"100g"}, {n:"全脂牛奶", a:"200ml"}
+      ]},
+      { time:"13:00", slot:"训后", where:"便当", recipeId:"r_postworkout", items:[
+        {n:"ON 蛋白粉", a:"1 勺"}, {n:"荞面馒头", a:"1 个"}
+      ]},
+      { time:"15:30", slot:"主餐", where:"便当或在家", recipeId:"r_beef_tenderloin", items:[
+        {n:"牛里脊/菲力", a:"200g"}, {n:"杂色蘑菇", a:"100g"}, {n:"彩椒", a:"1 个"}, {n:"燕麦馒头", a:"1 个", phaseB:"2/3 个"}
+      ]},
+      { time:"17:30", slot:"加餐", where:"便当", recipeId:"r_snack_yogurt", items:[
+        {n:"希腊酸奶", a:"100g", phaseB:"取消"}, {n:"蓝莓", a:"50g"}
+      ]},
+      { time:"19:30", slot:"晚餐", where:"在家或外出", recipeId:"r_dinner_salmon", items:[
+        {n:"三文鱼（或鲈鱼）", a:"120g"}, {n:"蒸蔬菜组合", a:"200g"}
+      ]}
+    ]
+  },
+  {
+    weekday: "周日",
+    theme: "豆腐 + 鸡胸",
+    kcal: { A: 2000, B: 1750 },
+    protein: { A: 170, B: 145 },
+    meals: [
+      { time:"7:00", slot:"早餐", where:"在家", recipeId:"r_breakfast_oats", items:[
+        {n:"燕麦", a:"40g", phaseB:"30g"}, {n:"全脂牛奶", a:"250ml"}, {n:"蓝莓", a:"50g"}, {n:"水煮蛋", a:"2 个"}
+      ]},
+      { time:"10:30", slot:"训前", where:"在家", recipeId:"r_snack_sandwich", items:[
+        {n:"全麦面包", a:"2 片"}, {n:"鸡胸薄片", a:"60g"}, {n:"生菜", a:"2 片"}
+      ]},
+      { time:"13:00", slot:"训后", where:"在家", recipeId:"r_postworkout", items:[
+        {n:"ON 蛋白粉", a:"1 勺"}, {n:"玉米面馒头", a:"1 个"}
+      ]},
+      { time:"15:30", slot:"主餐", where:"在家", recipeId:"r_tofu_chicken", items:[
+        {n:"老豆腐", a:"200g"}, {n:"鸡胸肉", a:"150g"}, {n:"时令蔬菜", a:"200g"}, {n:"五谷馒头", a:"1 个", phaseB:"2/3 个"}
+      ]},
+      { time:"17:30", slot:"加餐", where:"在家", recipeId:"r_snack_apple_almond", items:[
+        {n:"苹果", a:"1 个"}, {n:"杏仁", a:"15g", phaseB:"取消"}
+      ]},
+      { time:"19:30", slot:"晚餐", where:"在家", recipeId:"r_dinner_beef_simple", items:[
+        {n:"牛肉", a:"100g"}, {n:"凉拌菜", a:"200g"}, {n:"水煮蛋", a:"1 个"}
+      ]}
+    ]
+  }
+];
+
+// ============ RECIPES ============
+const RECIPES = {
+  "r_breakfast_oats": {
+    name: "燕麦牛奶蓝莓 + 水煮蛋", category: "早餐", time: "8 分钟",
+    steps: [
+      "燕麦放入碗中，加入热牛奶，盖盖焖 3–5 分钟（或前晚冷牛奶冷泡放冰箱）",
+      "撒上蓝莓，无需加糖",
+      "鸡蛋冷水下锅，水开后计时：6 分钟溏心、9 分钟全熟",
+      "煮好立刻过冷水，蛋壳更好剥"
+    ],
+    tip: "<strong>关键</strong>：燕麦选钢切或粗燕麦，不要选含糖即食款。蓝莓常温吃即可，加热会损失花青素。"
+  },
+  "r_breakfast_tomato_egg": {
+    name: "番茄炒蛋 + 全麦面包", category: "早餐", time: "10 分钟",
+    steps: [
+      "番茄切丁前用刀划十字，开水烫 10 秒去皮（口感更嫩）",
+      "鸡蛋打散加少许盐",
+      "不粘锅 5g 油中火烧热，倒入蛋液，半凝固时拨散盛出",
+      "锅内加番茄丁，加少许糖和盐炒出汁（不加水，番茄自身汁水够）",
+      "倒回鸡蛋拌匀",
+      "全麦面包烤箱 180°C 烤 2 分钟，或不粘锅干烙"
+    ],
+    tip: "<strong>关键</strong>：糖只放一小撮中和番茄酸味，不会影响减脂。不加水才有浓郁的番茄汁。"
+  },
+  "r_breakfast_egg_bread": {
+    name: "全麦面包 + 鸡蛋 + 牛奶", category: "早餐", time: "8 分钟",
+    steps: [
+      "鸡蛋冷水下锅煮 9 分钟全熟",
+      "或：不粘锅干煎双面荷包蛋（不加油，3 分钟）",
+      "全麦面包烤箱或平底锅干烙",
+      "牛奶加热到温热即可"
+    ],
+    tip: "<strong>变化</strong>：荷包蛋上撒一点黑胡椒和现磨海盐，比加酱料健康。"
+  },
+  "r_snack_sweetpotato_egg": {
+    name: "蒸紫薯 + 水煮蛋", category: "加餐", time: "20 分钟（一次做一周量）",
+    steps: [
+      "紫薯洗净不去皮，切成 100g/份的块状",
+      "蒸锅水开后蒸 15 分钟，筷子能戳穿即可",
+      "鸡蛋冷水下锅煮 9 分钟全熟",
+      "分装密封盒冷藏，可存 4–5 天",
+      "带便当时常温食用即可"
+    ],
+    tip: "<strong>提前备餐</strong>：周日一次蒸一周量的紫薯和煮一周的蛋，每天早上拿出来即可。"
+  },
+  "r_snack_sweetpotato_milk": {
+    name: "蒸紫薯 + 保温杯牛奶", category: "加餐", time: "5 分钟（紫薯已备好）",
+    steps: [
+      "紫薯前晚蒸好（见上方做法）",
+      "牛奶加热到温热（不要太烫），倒入保温杯",
+      "带到公司，10:30 配合食用"
+    ],
+    tip: "<strong>关键</strong>：保温杯选不锈钢内胆，避免塑料杯长时间装热饮。"
+  },
+  "r_snack_sweetpotato_protein": {
+    name: "蒸紫薯 + 蛋白粉冲水", category: "加餐", time: "3 分钟",
+    steps: [
+      "保温杯加 250ml 温水（不要开水会让蛋白质变性）",
+      "加入半勺蛋白粉，盖紧摇匀",
+      "带去公司，10:30 训前 30 分钟饮用"
+    ],
+    tip: "<strong>注意</strong>：水温 40°C 以下不破坏蛋白；冲好建议 2 小时内喝完。"
+  },
+  "r_snack_mantou_chicken": {
+    name: "杂粮馒头 + 鸡胸薄片", category: "加餐", time: "5 分钟（前晚备）",
+    steps: [
+      "前晚煎好鸡胸：鸡胸薄片 60g，盐黑胡椒腌 10 分钟，不粘锅干煎两面各 2 分钟",
+      "切片冷藏备用",
+      "早晨从冷冻杂粮馒头取半个，自然解冻",
+      "装入便当盒，常温食用"
+    ],
+    tip: "<strong>简化</strong>：周日一次煎好一周量的鸡胸薄片，分装冷藏。"
+  },
+  "r_snack_banana_almond": {
+    name: "香蕉 + 杏仁", category: "加餐", time: "30 秒",
+    steps: [
+      "香蕉 1 根（约 120g）",
+      "杏仁 10 颗（约 12g）装小袋",
+      "训前 1–1.5 小时食用，提供训练能量"
+    ],
+    tip: "<strong>提示</strong>：选稍青的香蕉抗性淀粉更多，升糖更平缓。"
+  },
+  "r_snack_sandwich": {
+    name: "全麦鸡胸三明治", category: "加餐", time: "5 分钟",
+    steps: [
+      "全麦面包 2 片，可烤可不烤",
+      "夹入煎好的鸡胸薄片、生菜",
+      "可加一小勺黄芥末（无糖款）调味",
+      "切对角线，便携"
+    ],
+    tip: "<strong>变化</strong>：番茄片、紫甘蓝丝都可加入增加口感和营养。"
+  },
+  "r_snack_apple_almond": {
+    name: "苹果 + 杏仁", category: "加餐", time: "30 秒",
+    steps: [
+      "苹果洗净（红富士、嘎啦果都可）",
+      "杏仁 15g（约 15 颗）",
+      "用密封小袋装，避免苹果氧化"
+    ],
+    tip: "<strong>提示</strong>：苹果带皮吃，膳食纤维都在皮里。"
+  },
+  "r_snack_yogurt": {
+    name: "希腊酸奶 + 蓝莓", category: "加餐", time: "30 秒",
+    steps: [
+      "希腊酸奶（无糖款，蛋白质 8g+ /100g）",
+      "蓝莓直接撒入"
+    ],
+    tip: "<strong>选购</strong>：超市看配料表，无糖希腊酸奶蛋白质应≥8g/100g。常见品牌：朝日唯品、明治、卡士。"
+  },
+  "r_snack_yogurt_berry": {
+    name: "希腊酸奶 + 浆果", category: "加餐", time: "30 秒",
+    steps: [
+      "希腊酸奶 100g（无糖）",
+      "草莓或圣女果一把（约 80g）"
+    ],
+    tip: "<strong>变化</strong>：可加少许奇亚籽增加饱腹感。"
+  },
+  "r_snack_tomato_egg": {
+    name: "圣女果 + 水煮蛋", category: "加餐", time: "1 分钟",
+    steps: [
+      "圣女果 100g 洗净",
+      "水煮蛋 1 个（前晚煮好）",
+      "可撒少许海盐"
+    ],
+    tip: "<strong>提示</strong>：圣女果番茄红素含量高，加热吸收更好，但常温吃也 OK。"
+  },
+  "r_postworkout": {
+    name: "训后补给（蛋白粉 + 馒头）", category: "训后", time: "2 分钟",
+    steps: [
+      "训后 30–60 分钟内是黄金窗口",
+      "ON 蛋白粉 1 勺（约 30g）冲 250ml 温水",
+      "搭配玉米面/荞面馒头（碳水补充肌糖原）",
+      "如有香蕉/小香蕉可一起吃"
+    ],
+    tip: "<strong>关键</strong>：训后碳水+蛋白质 = 肌糖原恢复 + 肌肉修复。<strong>不要怕碳水</strong>，训后这一餐反而需要快糖。"
+  },
+  "r_beef_broccoli": {
+    name: "牛肉炒西兰花蘑菇", category: "主餐", time: "15 分钟",
+    steps: [
+      "牛肉逆纹切薄片，加生抽 1 勺、料酒 1 勺、玉米淀粉半勺、黑胡椒，腌 10 分钟",
+      "西兰花切小朵，沸水焯 30 秒立刻过冷水（保持脆绿）",
+      "蘑菇切片",
+      "不粘锅大火烧热，加 5g 油，下蒜末爆香",
+      "牛肉下锅快炒 1 分钟变色，盛出（不要炒太久会老）",
+      "锅内加蘑菇炒软，加西兰花翻炒",
+      "牛肉回锅，加 1 勺生抽 + 半勺蚝油，快速拌匀出锅"
+    ],
+    tip: "<strong>三个关键</strong>：① 逆纹切牛肉嫩；② 腌肉加淀粉锁汁；③ 全程大火快炒，菜不出水。"
+  },
+  "r_chickenleg_eggplant": {
+    name: "鸡腿肉炒茄子彩椒香菇", category: "主餐", time: "20 分钟",
+    steps: [
+      "鸡腿肉去皮去骨切丁，加生抽、料酒、姜蒜末腌 15 分钟",
+      "茄子切滚刀块，撒少许盐腌 5 分钟，挤出黑水（去苦减油）",
+      "彩椒、香菇切块",
+      "不粘锅加 5g 油，鸡腿肉下锅煎至两面金黄",
+      "加茄子翻炒，淋 2 勺水让茄子软（代替过油）",
+      "加彩椒、香菇翻炒 2 分钟",
+      "调味：1 勺生抽 + 半勺黑胡椒 + 几滴香醋"
+    ],
+    tip: "<strong>减油关键</strong>：茄子腌盐挤水法可以减少 60% 的油吸收；加水代替过油，口感差别不大。"
+  },
+  "r_duck_carrot": {
+    name: "香煎鸭胸配胡萝卜西兰花", category: "主餐", time: "20 分钟",
+    steps: [
+      "鸭胸皮面划十字花刀（深至皮但不至肉），盐黑胡椒两面腌 10 分钟",
+      "<strong>冷锅</strong>放鸭胸皮朝下，开中小火慢慢逼油 5–7 分钟",
+      "翻面煎 2–3 分钟，盛出静置 5 分钟",
+      "胡萝卜切片，西兰花切朵，沸水焯 1 分钟",
+      "鸭胸切片（厚度 0.5cm），码在蔬菜旁"
+    ],
+    tip: "<strong>关键</strong>：冷锅冷油慢逼出鸭油是核心，全程不需要额外加油。煎完静置 5 分钟，肉汁会回吸。"
+  },
+  "r_pork_zucchini": {
+    name: "猪里脊炒西葫芦彩椒", category: "主餐", time: "12 分钟",
+    steps: [
+      "猪里脊切薄片，加生抽、料酒、淀粉腌 10 分钟",
+      "西葫芦切半圆片，彩椒切块",
+      "锅加 5g 油，蒜末爆香",
+      "里脊下锅快炒 30 秒变色，盛出",
+      "西葫芦下锅炒至微软（约 1 分钟）",
+      "加彩椒炒 30 秒",
+      "里脊回锅，调 1 勺生抽 + 几滴香醋拌匀"
+    ],
+    tip: "<strong>关键</strong>：里脊是猪肉最瘦部位，腌制要充分；快炒避免发柴。"
+  },
+  "r_chicken_broccoli": {
+    name: "鸡胸炒西兰花胡萝卜", category: "主餐", time: "15 分钟",
+    steps: [
+      "鸡胸<strong>逆纹</strong>切薄片，加生抽、淀粉、少许蛋清腌 15 分钟",
+      "西兰花切朵焯水 30 秒过冷水",
+      "胡萝卜切片",
+      "锅加 5g 油烧热（手感测试热度足够）",
+      "鸡胸下锅大火快炒 30 秒变色（不要炒久）",
+      "加胡萝卜、西兰花翻炒",
+      "调 1 勺生抽 + 少许黑胡椒"
+    ],
+    tip: "<strong>鸡胸不柴的三件套</strong>：① 逆纹切；② 加淀粉+蛋清腌；③ 大火快炒不超过 1 分钟。"
+  },
+  "r_beef_tenderloin": {
+    name: "香煎牛里脊配蘑菇彩椒", category: "主餐", time: "12 分钟",
+    steps: [
+      "牛里脊（菲力）切 1.5cm 厚片，盐黑胡椒两面腌 15 分钟<strong>室温回温</strong>",
+      "平底锅烧到很热（手放上方 5cm 感受到强热）",
+      "下少许橄榄油",
+      "牛肉两面各煎 1.5 分钟（5 分熟）或 2 分钟（7 分熟）",
+      "盛出静置 5 分钟（非常关键）",
+      "同锅炒蘑菇彩椒 2–3 分钟，配菜上桌"
+    ],
+    tip: "<strong>关键</strong>：① 室温回温（冷肉下锅外熟内冷）；② 高温快煎锁汁；③ 静置 5 分钟让肉汁回吸。"
+  },
+  "r_tofu_chicken": {
+    name: "老豆腐鸡胸蔬菜烧", category: "主餐", time: "18 分钟",
+    steps: [
+      "老豆腐切方块（约 2cm），沸水焯 1 分钟去豆腥",
+      "鸡胸切丁，腌生抽、淀粉",
+      "时令蔬菜（青菜、菜花、香菇均可）洗净切块",
+      "锅加 5g 油，鸡胸下锅煎变色盛出",
+      "豆腐下锅煎至两面微黄",
+      "加蔬菜、鸡胸，加少许水",
+      "调味：1 勺生抽 + 半勺蚝油 + 几滴香油，小火炖 3 分钟入味"
+    ],
+    tip: "<strong>关键</strong>：老豆腐比嫩豆腐扛炖，蛋白质也更高（约 12g/100g）。"
+  },
+  "r_dinner_chicken_spinach": {
+    name: "香煎鸡胸 + 凉拌菠菜", category: "晚餐", time: "12 分钟",
+    steps: [
+      "鸡胸切薄片，腌生抽、淀粉、黑胡椒 10 分钟",
+      "不粘锅 5g 油，鸡胸两面各煎 2 分钟",
+      "菠菜沸水焯 30 秒，过凉水挤干水分",
+      "菠菜加蒜末、香醋、生抽、几滴香油拌匀"
+    ],
+    tip: "<strong>关键</strong>：菠菜焯水可以去除草酸，凉拌口感更好。"
+  },
+  "r_dinner_seabass": {
+    name: "清蒸鲈鱼 + 蒸西兰花", category: "晚餐", time: "15 分钟",
+    steps: [
+      "鲈鱼处理好（请鱼贩处理更省时），背部划 2 刀",
+      "鱼身抹少许盐和料酒，腹内塞葱姜",
+      "盘底垫筷子或葱段，把鱼架起来（水汽流通蒸更均匀）",
+      "<strong>水开后</strong>放入蒸锅，蒸 8 分钟（500g 左右）",
+      "出锅后倒掉腥水，重新撒葱丝姜丝",
+      "淋蒸鱼豉油 1 勺，热油烧到冒烟浇上去（激香）",
+      "西兰花同锅蒸 4 分钟"
+    ],
+    tip: "<strong>关键</strong>：必须水开后再放鱼，且时间精确（每 100g 1 分钟，超时就老）。"
+  },
+  "r_dinner_shrimp_lettuce": {
+    name: "白灼虾仁 + 凉拌生菜", category: "晚餐", time: "8 分钟",
+    steps: [
+      "锅烧水，加 1 片姜、1 段葱白、几滴料酒",
+      "水开后下虾仁，<strong>30 秒变色立刻捞出</strong>过冷水",
+      "蘸料：生抽 + 蒜末 + 少许糖 + 柠檬汁少许",
+      "生菜撕大块，淋香醋 + 几滴橄榄油 + 蒜泥"
+    ],
+    tip: "<strong>关键</strong>：虾仁千万不要久煮，30 秒到 1 分钟就够。久煮虾肉变橡皮。"
+  },
+  "r_dinner_beef_pumpkin": {
+    name: "烤牛肉 + 蒸南瓜 + 拍黄瓜", category: "晚餐", time: "25 分钟",
+    steps: [
+      "牛肉腌橄榄油、盐、黑胡椒、迷迭香 15 分钟",
+      "烤箱预热 200°C",
+      "牛肉烤盘上烤 6 分钟（5 分熟）或 8 分钟（7 分熟）",
+      "南瓜切块，蒸锅蒸 15 分钟",
+      "黄瓜用刀背拍碎，加蒜末、香醋、生抽、辣椒油（可选）拌"
+    ],
+    tip: "<strong>关键</strong>：烤箱版牛肉比煎更均匀，少油。如无烤箱可用空气炸锅 200°C 8 分钟。"
+  },
+  "r_dinner_beef_chive": {
+    name: "煎牛肉 + 韭菜炒蛋", category: "晚餐", time: "10 分钟",
+    steps: [
+      "牛肉切片，盐黑胡椒，平底锅干煎",
+      "韭菜切段，鸡蛋打散加盐",
+      "锅加 5g 油，蛋液下锅，半凝固时下韭菜",
+      "炒 1 分钟出锅"
+    ],
+    tip: "<strong>提示</strong>：韭菜不要炒过久，否则发黄发软。"
+  },
+  "r_dinner_salmon": {
+    name: "香煎三文鱼 + 蒸蔬菜", category: "晚餐", time: "12 分钟",
+    steps: [
+      "三文鱼<strong>室温回温 20 分钟</strong>，两面盐黑胡椒",
+      "不粘锅大火烧热（不加油，鱼自带油）",
+      "皮面朝下煎 2 分钟，翻面 1.5 分钟",
+      "盛出，中心微粉色最佳",
+      "蔬菜组合（西兰花、芦笋、胡萝卜）蒸 8 分钟"
+    ],
+    tip: "<strong>关键</strong>：三文鱼脂肪多，不用加油；中心保留粉色口感最嫩。"
+  },
+  "r_dinner_beef_simple": {
+    name: "煎牛肉 + 凉拌菜 + 水煮蛋", category: "晚餐", time: "10 分钟",
+    steps: [
+      "牛肉切片煎熟（不粘锅干煎 2 分钟每面）",
+      "时令凉拌菜（紫甘蓝、菠菜、生菜均可）",
+      "凉拌料：蒜末 + 香醋 + 生抽 + 几滴香油",
+      "水煮蛋 1 个搭配"
+    ],
+    tip: "<strong>简化</strong>：周日清淡日，越简单越好。"
+  }
+};
+
+// ============ SUBSTITUTIONS ============
+const SUBS = {
+  "牛肉": ["羊肉里脊", "鸭胸（去皮）", "猪里脊"],
+  "鸡腿肉（去皮）": ["鸡胸肉", "火鸡腿", "鸭腿（去皮）"],
+  "鸡胸肉": ["鸡腿肉（去皮）", "火鸡胸", "猪里脊"],
+  "鸭胸（去皮）": ["鸡腿（去皮）", "牛里脊", "猪里脊"],
+  "猪里脊": ["鸡胸", "牛里脊", "鸭胸（去皮）"],
+  "鲈鱼": ["鳕鱼", "草鱼", "巴沙鱼", "多宝鱼"],
+  "三文鱼（或鲈鱼）": ["鳕鱼", "鳟鱼", "金枪鱼"],
+  "虾仁": ["鱿鱼圈", "扇贝肉", "蛤蜊肉"],
+  "牛里脊/菲力": ["牛上脑", "西冷牛排", "鸭胸"],
+  "鸡胸薄片（前晚备）": ["鸡腿肉薄片", "火鸡胸薄片"],
+  "鸡胸薄片": ["鸡腿肉薄片", "火鸡胸薄片"],
+  "老豆腐": ["北豆腐", "豆干（增加蛋白质）", "豆皮"],
+  "鸡蛋": ["鹌鹑蛋（5 个=1 鸡蛋）", "纯蛋白（2 白=1 全蛋）"],
+  "水煮蛋": ["茶叶蛋（无糖）", "煎蛋"],
+  "燕麦": ["即食燕麦（无糖）", "钢切燕麦", "五谷麦片（无糖）"],
+  "全麦面包": ["黑麦面包", "杂粮面包", "亚麻籽面包"],
+  "玉米面馒头": ["荞面馒头", "黑麦馒头", "杂粮馒头"],
+  "荞面馒头": ["玉米面馒头", "黑麦馒头", "燕麦馒头"],
+  "黑麦馒头": ["全麦馒头", "五谷馒头", "燕麦馒头"],
+  "紫薯馒头": ["红薯馒头", "南瓜馒头", "黑麦馒头"],
+  "红薯馒头": ["紫薯馒头", "山药馒头", "南瓜馒头"],
+  "荞麦馒头": ["玉米面馒头", "燕麦馒头", "黑麦馒头"],
+  "燕麦馒头": ["黑麦馒头", "五谷馒头", "荞麦馒头"],
+  "五谷馒头": ["八宝馒头", "杂粮馒头", "黑麦馒头"],
+  "杂粮馒头": ["五谷馒头", "黑麦馒头", "玉米面馒头"],
+  "紫薯（蒸熟）": ["红薯", "山药", "芋头", "南瓜"],
+  "南瓜（蒸）": ["紫薯", "红薯", "山药"],
+  "香蕉": ["苹果（替代慢碳）", "蒸玉米半根"],
+  "全脂牛奶": ["低脂牛奶", "无糖豆奶", "杏仁奶（无糖）"],
+  "希腊酸奶": ["普通无糖酸奶", "奶酪条"],
+  "ON 蛋白粉": ["其他乳清蛋白", "蛋白质 30g 等量替换"],
+  "杏仁": ["核桃", "腰果（少量）", "巴旦木"],
+  "西兰花": ["菜花", "油菜", "芦笋", "荷兰豆"],
+  "西兰花（蒸）": ["菜花", "芦笋", "荷兰豆"],
+  "菠菜（凉拌）": ["油菜", "上海青", "生菜", "苋菜"],
+  "茄子": ["西葫芦", "苦瓜", "丝瓜"],
+  "西葫芦": ["黄瓜", "茄子", "冬瓜"],
+  "彩椒": ["青椒", "红椒", "番茄"],
+  "胡萝卜": ["南瓜", "白萝卜", "红薯"],
+  "香菇/口蘑": ["平菇", "杏鲍菇", "金针菇"],
+  "香菇": ["平菇", "杏鲍菇", "金针菇"],
+  "杂色蘑菇": ["香菇 + 平菇组合", "杏鲍菇"],
+  "韭菜": ["蒜苗", "葱白段", "韭黄"],
+  "黄瓜（拍）": ["西葫芦凉拌", "白萝卜丝"],
+  "番茄": ["圣女果", "番茄罐头（无糖）"],
+  "生菜": ["紫甘蓝", "圆白菜丝", "苦菊"],
+  "生菜（凉拌）": ["紫甘蓝", "罗马生菜", "苦菊"],
+  "蓝莓": ["草莓", "黑加仑", "桑葚", "蔓越莓（鲜）"],
+  "苹果": ["梨", "猕猴桃", "橙子"],
+  "草莓/圣女果": ["蓝莓", "桑葚", "圣女果"],
+  "圣女果": ["草莓", "蓝莓", "番茄丁"],
+  "时令蔬菜": ["菜花", "西兰花", "芦笋", "豆角", "茼蒿"],
+  "蒸蔬菜组合": ["西兰花 + 芦笋 + 胡萝卜", "菜花 + 荷兰豆 + 玉米笋"],
+  "凉拌菜": ["紫甘蓝丝", "凉拌菠菜", "拍黄瓜", "凉拌豆腐丝"],
+  "黑咖啡": ["美式咖啡（无糖）", "茶（绿茶/乌龙）"]
+};
+
+// ============ STATE ============
+let currentDay = parseInt(localStorage.getItem('fl_currentDay') || '1');
+let completedDays = JSON.parse(localStorage.getItem('fl_completed') || '[]');
+let weekRecords = JSON.parse(localStorage.getItem('fl_records') || '[]');
+let shoppingChecked = JSON.parse(localStorage.getItem('fl_shopping') || '{}');
+
+// ============ HELPERS ============
+function getPhase(day) { return day <= 28 ? 'A' : 'B'; }
+function getWeekdayIndex(day) { return (day - 1) % 7; }
+function getDayData(day) {
+  const idx = getWeekdayIndex(day);
+  return WEEK_PLAN[idx];
+}
+function getWeekNumber(day) { return Math.ceil(day / 7); }
+
+// ============ RENDER: TODAY ============
+function renderToday() {
+  const day = currentDay;
+  const phase = getPhase(day);
+  const data = getDayData(day);
+  const app = document.getElementById('app');
+  
+  // Update phase class on app
+  app.classList.toggle('phase-b', phase === 'B');
+  
+  // Day number
+  const dnEl = document.getElementById('dayNumber');
+  dnEl.textContent = String(day).padStart(2, '0');
+  
+  // Progress
+  const pct = (day / 56 * 100).toFixed(1);
+  document.getElementById('dayTotal').textContent = `共 56 天 · ${pct}%`;
+  document.getElementById('progressFill').style.width = pct + '%';
+  
+  // Day info
+  document.getElementById('dayWeekday').textContent = data.weekday;
+  document.getElementById('dayTheme').textContent = data.theme;
+  document.getElementById('phasePill').textContent = phase === 'A' ? '阶段 A · 保肌期' : '阶段 B · 速度期';
+  
+  // Summary
+  document.getElementById('sumKcal').textContent = data.kcal[phase];
+  document.getElementById('sumProtein').textContent = data.protein[phase];
+  document.getElementById('summaryNote').textContent = 
+    phase === 'A' 
+      ? '保肌优先期：热量小幅赤字，蛋白质拉满，保住所有训练成果。' 
+      : '速度优先期：加大赤字，提升有氧量，腹肌轮廓开始显现。';
+  
+  // Cheat banner
+  const cheatBanner = document.getElementById('cheatBanner');
+  if (data.cheatDay && phase === 'A') {
+    cheatBanner.style.display = 'block';
+    cheatBanner.innerHTML = `
+      <div class="cheat-banner">
+        <div class="cheat-banner-title">◆ 今日是放纵餐日</div>
+        <div class="cheat-banner-text">19:30 晚餐可以替换为作弊餐（烤肉、火锅、寿司或自选）。最多比平日多 600–800 kcal。次日不要称重，多喝水。</div>
+      </div>
+    `;
+  } else if (data.cheatDay && phase === 'B') {
+    cheatBanner.style.display = 'block';
+    cheatBanner.innerHTML = `
+      <div class="cheat-banner">
+        <div class="cheat-banner-title">◇ 今日是补碳日</div>
+        <div class="cheat-banner-text">15:30 主餐改为高碳水补碳餐：白米饭/面条吃到 2 倍量，肉量正常，几乎不吃油（如清汤面 + 白灼肉）。目的是恢复糖原 + 微升瘦素。</div>
+      </div>
+    `;
+  } else {
+    cheatBanner.style.display = 'none';
+  }
+  
+  // Meal list
+  const mealList = document.getElementById('mealList');
+  mealList.innerHTML = data.meals.map((meal, idx) => {
+    const recipe = RECIPES[meal.recipeId] || { name: '', steps: [], tip: '', time: '' };
+    const items = meal.items.map(item => {
+      const amount = phase === 'B' && item.phaseB ? item.phaseB : item.a;
+      if (amount === '取消') return '';
+      return `<div class="ingredient"><span>${item.n}</span><span class="ingredient-amount">${amount}</span></div>`;
+    }).join('');
+    const stepsHtml = recipe.steps.map((s, i) => 
+      `<div class="recipe-step"><span class="step-num">${i+1}</span><span>${s}</span></div>`
+    ).join('');
+    
+    return `
+      <div class="meal-card" data-idx="${idx}">
+        <div class="meal-header" onclick="toggleMeal(${idx})">
+          <div class="meal-time-block">
+            <div class="meal-time serif">${meal.time}</div>
+            <div class="meal-slot">${meal.slot}</div>
+          </div>
+          <div class="meal-body">
+            <div class="meal-name">${recipe.name || meal.slot}</div>
+            <div class="meal-where ${meal.where === '便当' ? 'bento' : ''}">${meal.where}</div>
+          </div>
+          <div class="meal-chevron">⌄</div>
+        </div>
+        <div class="meal-detail">
+          <div class="meal-detail-inner">
+            <div class="ingredient-list">${items}</div>
+            ${stepsHtml ? `
+              <div class="recipe-section">
+                <div class="recipe-label">做法 <span class="recipe-time">${recipe.time}</span></div>
+                ${stepsHtml}
+                ${recipe.tip ? `<div class="recipe-tip">${recipe.tip}</div>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleMeal(idx) {
+  const card = document.querySelector(`.meal-card[data-idx="${idx}"]`);
+  card.classList.toggle('open');
+}
+
+// ============ RENDER: SHOPPING ============
+function renderShopping() {
+  const today = currentDay;
+  const tomorrow = today >= 56 ? 56 : today + 1;
+  const data = getDayData(tomorrow);
+  const phase = getPhase(tomorrow);
+  
+  const intro = document.getElementById('shoppingIntro');
+  intro.innerHTML = `<strong style="color:var(--ink)">为第 ${tomorrow} 天准备</strong> · ${data.weekday} · ${data.theme}<br>新鲜食材建议当晚或当天早上购买。馒头、紫薯等可一周买一次冷冻保存。`;
+  
+  // Collect all unique ingredients from tomorrow's meals
+  const allItems = {};
+  data.meals.forEach(meal => {
+    meal.items.forEach(item => {
+      const amount = phase === 'B' && item.phaseB ? item.phaseB : item.a;
+      if (amount === '取消') return;
+      if (!allItems[item.n]) allItems[item.n] = amount;
+    });
+  });
+  
+  // Categorize
+  const categories = {
+    "肉蛋海鲜": [],
+    "蔬菜水果": [],
+    "主食杂粮": [],
+    "调味与其他": []
+  };
+  
+  const meatList = ['牛肉', '鸡腿肉（去皮）', '鸡胸肉', '鸭胸（去皮）', '猪里脊', '鲈鱼', '三文鱼（或鲈鱼）', '虾仁', '牛里脊/菲力', '鸡胸薄片（前晚备）', '鸡胸薄片', '老豆腐', '鸡蛋', '水煮蛋'];
+  const carbList = ['燕麦', '全麦面包', '玉米面馒头', '荞面馒头', '黑麦馒头', '紫薯馒头', '红薯馒头', '荞麦馒头', '燕麦馒头', '五谷馒头', '杂粮馒头', '紫薯（蒸熟）', '南瓜（蒸）', '香蕉', '玉米馒头'];
+  const dairyList = ['全脂牛奶', '希腊酸奶', 'ON 蛋白粉', '黑咖啡', '杏仁'];
+  
+  Object.entries(allItems).forEach(([name, amount]) => {
+    if (meatList.some(m => name.includes(m) || m.includes(name))) categories["肉蛋海鲜"].push({ name, amount });
+    else if (carbList.some(c => name.includes(c) || c.includes(name))) categories["主食杂粮"].push({ name, amount });
+    else if (dairyList.some(d => name.includes(d) || d.includes(name))) categories["调味与其他"].push({ name, amount });
+    else categories["蔬菜水果"].push({ name, amount });
+  });
+  
+  const html = Object.entries(categories).map(([catName, items]) => {
+    if (items.length === 0) return '';
+    const itemsHtml = items.map((item, i) => {
+      const checkId = `shop_${tomorrow}_${catName}_${i}`;
+      const checked = shoppingChecked[checkId] ? 'checked' : '';
+      const subs = SUBS[item.name] || [];
+      const subsHtml = subs.length > 0 
+        ? `<div class="shop-subs"><span class="shop-subs-label">替换</span> · ${subs.join(' / ')}</div>`
+        : '';
+      return `
+        <div class="shop-item ${checked}" onclick="toggleShop('${checkId}', this)">
+          <div class="shop-item-row">
+            <div class="shop-check"></div>
+            <div class="shop-name">${item.name}</div>
+            <div class="shop-amount">${item.amount}</div>
+          </div>
+          ${subsHtml}
+        </div>
+      `;
+    }).join('');
+    return `
+      <div class="shop-category">
+        <div class="shop-cat-title">
+          <span>${catName}</span>
+          <span class="shop-cat-count">${items.length} 项</span>
+        </div>
+        ${itemsHtml}
+      </div>
+    `;
+  }).join('');
+  
+  document.getElementById('shoppingList').innerHTML = html || '<div class="empty"><div class="empty-icon">空</div><div class="empty-text">无需采购</div></div>';
+}
+
+function toggleShop(id, el) {
+  el.classList.toggle('checked');
+  shoppingChecked[id] = el.classList.contains('checked');
+  localStorage.setItem('fl_shopping', JSON.stringify(shoppingChecked));
+}
+
+// ============ RENDER: RECIPES ============
+function renderRecipes() {
+  const categories = {
+    "早餐": [], "训后": [], "加餐": [], "主餐": [], "晚餐": []
+  };
+  Object.entries(RECIPES).forEach(([id, r]) => {
+    if (categories[r.category]) categories[r.category].push({ id, ...r });
+  });
+  const html = Object.entries(categories).map(([cat, recipes]) => {
+    if (recipes.length === 0) return '';
+    return `
+      <h2 class="recipe-cat-title serif">${cat}</h2>
+      <div class="recipe-grid">
+        ${recipes.map(r => `
+          <div class="recipe-card" onclick="openRecipe('${r.id}')">
+            <div class="recipe-card-title">${r.name}</div>
+            <div class="recipe-card-meta">${r.time}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }).join('');
+  document.getElementById('recipeList').innerHTML = html;
+}
+
+function openRecipe(id) {
+  const r = RECIPES[id];
+  if (!r) return;
+  const stepsHtml = r.steps.map((s, i) => 
+    `<div class="recipe-step"><span class="step-num">${i+1}</span><span>${s}</span></div>`
+  ).join('');
+  const html = `
+    <div class="modal-handle"></div>
+    <div class="modal-title serif">${r.name}</div>
+    <div style="font-size:12px;color:var(--ink-fade);letter-spacing:0.06em;margin-bottom:14px;">
+      ${r.category} · ${r.time}
+    </div>
+    <div class="recipe-section" style="background:var(--card);">
+      <div class="recipe-label">做法</div>
+      ${stepsHtml}
+      ${r.tip ? `<div class="recipe-tip">${r.tip}</div>` : ''}
+    </div>
+    <button class="modal-btn" onclick="closeSettings()">完成</button>
+  `;
+  const modal = document.getElementById('settingsModal');
+  modal.innerHTML = html;
+  modal.classList.add('open');
+  document.getElementById('settingsBackdrop').classList.add('open');
+}
+
+// ============ RENDER: PROGRESS ============
+function renderProgress() {
+  const phase = getPhase(currentDay);
+  document.getElementById('progNum').textContent = String(currentDay).padStart(2, '0');
+  const pct = (currentDay / 56 * 100).toFixed(1);
+  document.getElementById('progSub').textContent = `/ 共 56 天 · ${pct}%`;
+  document.getElementById('progFill').style.width = pct + '%';
+  
+  // Day grids
+  const renderGrid = (start, end, containerId) => {
+    let html = '';
+    for (let d = start; d <= end; d++) {
+      let cls = 'day-dot';
+      if (completedDays.includes(d)) {
+        cls += ' done';
+        if (d > 28) cls += ' phase-b-day';
+      } else if (d === currentDay) cls += ' current';
+      else if (d > currentDay) cls += ' future';
+      html += `<div class="${cls}" onclick="toggleDayDone(${d})">${d}</div>`;
+    }
+    document.getElementById(containerId).innerHTML = html;
+  };
+  renderGrid(1, 28, 'phaseAGrid');
+  renderGrid(29, 56, 'phaseBGrid');
+  
+  // Records
+  const recordHtml = weekRecords.length === 0 
+    ? '<div style="font-size:12px;color:var(--ink-fade);text-align:center;padding:20px 0;">尚无记录</div>'
+    : weekRecords.map((r, i) => `
+        <div style="padding:10px 0;border-top:0.5px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;font-size:13px;">
+          <span style="color:var(--ink-soft);">第 ${r.week} 周</span>
+          <span style="color:var(--ink);font-weight:500;">${r.weight} kg</span>
+          ${r.note ? `<span style="color:var(--ink-fade);font-size:11px;flex-basis:100%;margin-top:4px;">${r.note}</span>` : ''}
+        </div>
+      `).join('');
+  document.getElementById('recordList').innerHTML = recordHtml;
+}
+
+function toggleDayDone(d) {
+  const idx = completedDays.indexOf(d);
+  if (idx >= 0) completedDays.splice(idx, 1);
+  else completedDays.push(d);
+  localStorage.setItem('fl_completed', JSON.stringify(completedDays));
+  renderProgress();
+}
+
+function saveWeekRecord() {
+  const w = parseFloat(document.getElementById('weekWeight').value);
+  const note = document.getElementById('weekNote').value;
+  if (isNaN(w)) { alert('请输入体重'); return; }
+  const week = getWeekNumber(currentDay);
+  weekRecords = weekRecords.filter(r => r.week !== week);
+  weekRecords.push({ week, weight: w, note, date: new Date().toLocaleDateString('zh-CN') });
+  weekRecords.sort((a, b) => a.week - b.week);
+  localStorage.setItem('fl_records', JSON.stringify(weekRecords));
+  document.getElementById('weekWeight').value = '';
+  document.getElementById('weekNote').value = '';
+  renderProgress();
+}
+
+// ============ NAVIGATION ============
+function changeDay(delta) {
+  const next = currentDay + delta;
+  if (next < 1 || next > 56) return;
+  currentDay = next;
+  localStorage.setItem('fl_currentDay', currentDay);
+  renderAll();
+}
+
+function goToCurrentDay() {
+  const startDate = localStorage.getItem('fl_startDate');
+  if (!startDate) {
+    alert('请在设置中先选择开始日期');
+    openSettings();
+    return;
+  }
+  const start = new Date(startDate);
+  const today = new Date();
+  const diff = Math.floor((today - start) / (1000 * 60 * 60 * 24)) + 1;
+  currentDay = Math.max(1, Math.min(56, diff));
+  localStorage.setItem('fl_currentDay', currentDay);
+  renderAll();
+}
+
+function switchTab(tabName, btnEl) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btnEl.classList.add('active');
+  
+  if (tabName === 'shopping') renderShopping();
+  if (tabName === 'recipes') renderRecipes();
+  if (tabName === 'progress') renderProgress();
+}
+
+function openSettings() {
+  // Reset modal content if it was a recipe
+  const modal = document.getElementById('settingsModal');
+  modal.innerHTML = `
+    <div class="modal-handle"></div>
+    <div class="modal-title serif">设置</div>
+    <div class="modal-row">
+      <div class="modal-label">今天是第几天 (1-56)</div>
+      <input type="number" class="modal-input" id="dayInput" min="1" max="56" value="${currentDay}">
+    </div>
+    <div class="modal-row">
+      <div class="modal-label">或者：选择开始日期，自动计算</div>
+      <input type="date" class="modal-input" id="dateInput" value="${localStorage.getItem('fl_startDate') || ''}">
+    </div>
+    <button class="modal-btn" onclick="saveSettings()">保存</button>
+  `;
+  modal.classList.add('open');
+  document.getElementById('settingsBackdrop').classList.add('open');
+}
+
+function closeSettings() {
+  document.getElementById('settingsModal').classList.remove('open');
+  document.getElementById('settingsBackdrop').classList.remove('open');
+}
+
+function saveSettings() {
+  const dayInput = document.getElementById('dayInput');
+  const dateInput = document.getElementById('dateInput');
+  if (dateInput && dateInput.value) {
+    localStorage.setItem('fl_startDate', dateInput.value);
+    const start = new Date(dateInput.value);
+    const today = new Date();
+    const diff = Math.floor((today - start) / (1000 * 60 * 60 * 24)) + 1;
+    currentDay = Math.max(1, Math.min(56, diff));
+  } else if (dayInput && dayInput.value) {
+    currentDay = Math.max(1, Math.min(56, parseInt(dayInput.value)));
+  }
+  localStorage.setItem('fl_currentDay', currentDay);
+  closeSettings();
+  renderAll();
+}
+
+// ============ AUTO DATE SYNC ============
+function syncToToday() {
+  const startDate = localStorage.getItem('fl_startDate');
+  if (!startDate) return false;
+  const start = new Date(startDate + 'T00:00:00');
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.floor((today - start) / (1000 * 60 * 60 * 24)) + 1;
+  const clamped = Math.max(1, Math.min(56, diff));
+  if (clamped !== currentDay) {
+    currentDay = clamped;
+    localStorage.setItem('fl_currentDay', String(currentDay));
+  }
+  return true;
+}
+
+// Check for date change while page is open (tab switch / screen wake)
+document.addEventListener('visibilitychange', function() {
+  if (document.visibilityState === 'visible') {
+    const before = currentDay;
+    syncToToday();
+    if (currentDay !== before) renderAll();
+  }
+});
+
+// Also re-sync every 60 seconds in case user leaves it open overnight
+setInterval(function() {
+  const before = currentDay;
+  syncToToday();
+  if (currentDay !== before) renderAll();
+}, 60000);
+
+// ============ INIT ============
+function renderAll() {
+  renderToday();
+  const activeTab = document.querySelector('.tab-content.active').id.replace('tab-', '');
+  if (activeTab === 'shopping') renderShopping();
+  if (activeTab === 'progress') renderProgress();
+}
+
+// On first load: sync to today's date automatically
+syncToToday();
+renderAll();
+renderRecipes();
+
+</script>
+
+</body>
+</html>
